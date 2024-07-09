@@ -1,6 +1,5 @@
 # IDE
 .idea
-.vscode
 
 # Node
 node_modules
@@ -16,3 +15,4 @@ raw_reports
 cypress/screenshots
 cypress/videos
 reports
+config.bat
