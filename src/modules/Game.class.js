@@ -6,23 +6,26 @@
  * Feel free to add more props and methods if needed.
  */
 class Game {
-  /**
-   * Creates a new game instance.
-   *
-   * @param {number[][]} initialState
-   * The initial state of the board.
-   * @default
-   * [[0, 0, 0, 0],
-   *  [0, 0, 0, 0],
-   *  [0, 0, 0, 0],
-   *  [0, 0, 0, 0]]
-   *
-   * If passed, the board will be initialized with the provided
-   * initial state.
-   */
+  defaultState = [
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+  ];
+
+  score = 0;
+
+  status = 'idle';
+
   constructor(initialState) {
-    // eslint-disable-next-line no-console
-    console.log(initialState);
+    if (initialState) {
+      this.state = initialState.map((x) => [...x]);
+      this.defaultState = initialState.map((x) => [...x]);
+    } else {
+      this.state = this.defaultState.map((x) => [...x]);
+    }
+
+    // console.log(initialState);
   }
 
   moveLeft() {}
@@ -30,15 +33,13 @@ class Game {
   moveUp() {}
   moveDown() {}
 
-  /**
-   * @returns {number}
-   */
-  getScore() {}
+  getScore() {
+    return this.score;
+  }
 
-  /**
-   * @returns {number[][]}
-   */
-  getState() {}
+  getState() {
+    return this.state.map((x) => [...x]);
+  }
 
   /**
    * Returns the current game status.
@@ -50,12 +51,18 @@ class Game {
    * `win` - the game is won;
    * `lose` - the game is lost
    */
-  getStatus() {}
+  getStatus() {
+    return this.status;
+  }
 
-  /**
-   * Starts the game.
-   */
-  start() {}
+  start() {
+    if (this.status === 'idle') {
+      this.status = 'playing';
+
+      addNewNumber(this.state);
+      addNewNumber(this.state);
+    }
+  }
 
   /**
    * Resets the game.
@@ -63,6 +70,36 @@ class Game {
   restart() {}
 
   // Add your own methods here
+}
+
+function addNewNumber(array) {
+  let amount = 2;
+
+  const emptyCells = [];
+
+  if (randomNum(1, 100) <= 10) {
+    amount = 4;
+  }
+
+  for (let i = 0; i <= array.length - 1; i++) {
+    for (let y = 0; y <= array[i].length - 1; y++) {
+      if (array[i][y] === 0) {
+        emptyCells.push([i, y]);
+      }
+    }
+  }
+
+  if (emptyCells.length > 0) {
+    const rNum = randomNum(0, emptyCells.length - 1);
+    const positionOne = emptyCells[rNum][0];
+    const positionTwo = emptyCells[rNum][1];
+
+    array[positionOne][positionTwo] = amount;
+  }
+}
+
+function randomNum(minCeiled, maxFloored) {
+  return Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled);
 }
 
 module.exports = Game;
