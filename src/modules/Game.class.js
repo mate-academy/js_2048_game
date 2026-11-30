@@ -21,24 +21,128 @@ class Game {
    * initial state.
    */
   constructor(initialState) {
-    // eslint-disable-next-line no-console
-    console.log(initialState);
-  }
+    if (initialState) {
+      this.board = initialState.map((row) => [...row]);
+    } else {
+      this.board = [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+      ];
+    }
 
-  moveLeft() {}
-  moveRight() {}
-  moveUp() {}
-  moveDown() {}
+    this.score = 0;
+    this.status = 'idle';
+  }
+  removeZeros(row) {
+    return row.filter((item) => item !== 0);
+  }
+  sumTile(row) {
+    const newRow = this.removeZeros(row);
+
+    for (let i = 0; i < newRow.length - 1; i++) {
+      if (newRow[i] === newRow[i + 1]) {
+        this.score += newRow[i] * 2;
+        newRow[i] *= 2;
+        newRow[i + 1] = 0;
+      }
+    }
+
+    return this.removeZeros(newRow);
+  }
+  addRandomTile() {
+    const emptyCells = [];
+
+    for (let i = 0; i < this.board.length; i++) {
+      for (let j = 0; j < this.board[i].length; j++) {
+        if (this.board[i][j] === 0) {
+          emptyCells.push([i, j]);
+        }
+      }
+    }
+
+    if (emptyCells.length === 0) {
+      return;
+    }
+
+    const randomIndex = Math.floor(Math.random() * emptyCells.length);
+    const randomCell = emptyCells[randomIndex];
+
+    this.board[randomCell[0]][randomCell[1]] = Math.random() < 0.1 ? 4 : 2;
+  }
+  moveLeft() {
+    const oldBoard = this.board.map((item) => [...item]);
+
+    for (let i = 0; i < this.board.length; i++) {
+      const newRow = this.sumTile(this.board[i]);
+      const a = this.board[i].length - newRow.length;
+
+      for (let j = 0; j < a; j++) {
+        newRow.push(0);
+      }
+      this.board[i] = newRow;
+    }
+
+    if (JSON.stringify(oldBoard) !== JSON.stringify(this.board)) {
+      this.addRandomTile();
+    }
+
+    return JSON.stringify(oldBoard) !== JSON.stringify(this.board);
+  }
+  moveRight() {
+    this.board.map((row) => row.reverse());
+
+    const moved = this.moveLeft();
+
+    this.board.map((row) => row.reverse());
+
+    return moved;
+  }
+  transpose() {
+    const newBoard = [];
+
+    for (let i = 0; i < this.board.length; i++) {
+      newBoard[i] = [];
+
+      for (let j = 0; j < this.board[i].length; j++) {
+        newBoard[i][j] = this.board[j][i];
+      }
+    }
+    this.board = newBoard;
+  }
+  moveUp() {
+    this.transpose();
+
+    const moved = this.moveLeft();
+
+    this.transpose();
+
+    return moved;
+  }
+  moveDown() {
+    this.transpose();
+
+    const moved = this.moveRight();
+
+    this.transpose();
+
+    return moved;
+  }
 
   /**
    * @returns {number}
    */
-  getScore() {}
+  getScore() {
+    return this.score;
+  }
 
   /**
    * @returns {number[][]}
    */
-  getState() {}
+  getState() {
+    return this.board;
+  }
 
   /**
    * Returns the current game status.
@@ -50,17 +154,74 @@ class Game {
    * `win` - the game is won;
    * `lose` - the game is lost
    */
-  getStatus() {}
+  getStatus() {
+    let hasEmptyCell = false;
+
+    for (let i = 0; i < this.board.length; i++) {
+      for (let j = 0; j < this.board[i].length; j++) {
+        if (this.board[i][j] >= 2048) {
+          this.status = 'win';
+
+          return this.status;
+        }
+
+        if (this.board[i][j] === 0) {
+          hasEmptyCell = true;
+        }
+      }
+    }
+
+    if (!hasEmptyCell) {
+      let canMove = false;
+
+      for (let i = 0; i < this.board.length; i++) {
+        for (let j = 0; j < this.board[i].length; j++) {
+          if (
+            j < this.board[i].length - 1 &&
+            this.board[i][j] === this.board[i][j + 1]
+          ) {
+            canMove = true;
+          }
+
+          if (
+            i < this.board.length - 1 &&
+            this.board[i][j] === this.board[i + 1][j]
+          ) {
+            canMove = true;
+          }
+        }
+      }
+
+      if (!canMove) {
+        this.status = 'lose';
+      }
+    }
+
+    return this.status;
+  }
 
   /**
    * Starts the game.
    */
-  start() {}
+  start() {
+    this.status = 'playing';
+    this.addRandomTile();
+    this.addRandomTile();
+  }
 
   /**
    * Resets the game.
    */
-  restart() {}
+  restart() {
+    this.board = [
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+    ];
+    this.score = 0;
+    this.status = 'idle';
+  }
 
   // Add your own methods here
 }
