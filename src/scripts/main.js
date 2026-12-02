@@ -77,6 +77,8 @@ startButton.addEventListener('click', (clickEvent) => {
 
 document.addEventListener('keydown', (keyEvent) => {
   if (game.getStatus() === 'playing') {
+    keyEvent.preventDefault();
+
     switch (keyEvent.key) {
       case 'ArrowUp':
         game.moveUp();

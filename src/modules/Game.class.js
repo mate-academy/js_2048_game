@@ -5,6 +5,13 @@
  * Now it has a basic structure, that is needed for testing.
  * Feel free to add more props and methods if needed.
  */
+
+const EMPTY_CELL = 0;
+const DEFAULT_TILE_VALUE = 2;
+const FOUR_TILE_VALUE = 4;
+const FOUR_TILE_PROBABILITY = 0.1;
+const WINNING_TILE_VALUE = 2048;
+
 class Game {
   /**
    * Creates a new game instance.
@@ -25,10 +32,10 @@ class Game {
 
     if (!initialState) {
       this.state = [
-        [0, 0, 0, 0],
-        [0, 0, 0, 0],
-        [0, 0, 0, 0],
-        [0, 0, 0, 0],
+        [EMPTY_CELL, EMPTY_CELL, EMPTY_CELL, EMPTY_CELL],
+        [EMPTY_CELL, EMPTY_CELL, EMPTY_CELL, EMPTY_CELL],
+        [EMPTY_CELL, EMPTY_CELL, EMPTY_CELL, EMPTY_CELL],
+        [EMPTY_CELL, EMPTY_CELL, EMPTY_CELL, EMPTY_CELL],
       ];
     }
     this.initialState = this.state.map((row) => [...row]);
@@ -36,14 +43,14 @@ class Game {
     this.status = 'idle';
   }
 
-  moveLeft() {
+  makeMove(moveAction) {
     if (this.status !== 'playing') {
       return;
     }
 
     const stateBeforeMove = this.state.map((row) => [...row]);
 
-    this.state = this.state.map((row) => this.moveLineLeft(row));
+    moveAction();
 
     let hasChange = false;
 
@@ -60,91 +67,40 @@ class Game {
       this.updateStatus();
     }
   }
+
+  moveLeft() {
+    this.makeMove(() => {
+      this.state = this.state.map((row) => this.moveLineLeft(row));
+    });
+  }
   moveRight() {
-    if (this.status !== 'playing') {
-      return;
-    }
-
-    const stateBeforeMove = this.state.map((row) => [...row]);
-
-    this.state = this.state.map((row) => this.moveLineRight(row));
-
-    let hasChange = false;
-
-    for (let row = 0; row < this.state.length; row++) {
-      for (let col = 0; col < this.state[row].length; col++) {
-        if (stateBeforeMove[row][col] !== this.state[row][col]) {
-          hasChange = true;
-        }
-      }
-    }
-
-    if (hasChange) {
-      this.addRandomTile();
-      this.updateStatus();
-    }
+    this.makeMove(() => {
+      this.state = this.state.map((row) => this.moveLineRight(row));
+    });
   }
 
   moveUp() {
-    if (this.status !== 'playing') {
-      return;
-    }
+    this.makeMove(() => {
+      for (let col = 0; col < this.state[0].length; col++) {
+        const movedColumn = this.moveLineUp(col);
 
-    const stateBeforeMove = this.state.map((row) => [...row]);
-
-    for (let col = 0; col < this.state[0].length; col++) {
-      const movedColumn = this.moveLineUp(col);
-
-      for (let row = 0; row < this.state.length; row++) {
-        this.state[row][col] = movedColumn[row];
-      }
-    }
-
-    let hasChange = false;
-
-    for (let row = 0; row < this.state.length; row++) {
-      for (let col = 0; col < this.state[row].length; col++) {
-        if (stateBeforeMove[row][col] !== this.state[row][col]) {
-          hasChange = true;
+        for (let row = 0; row < this.state.length; row++) {
+          this.state[row][col] = movedColumn[row];
         }
       }
-    }
-
-    if (hasChange) {
-      this.addRandomTile();
-      this.updateStatus();
-    }
+    });
   }
 
   moveDown() {
-    if (this.status !== 'playing') {
-      return;
-    }
+    this.makeMove(() => {
+      for (let col = 0; col < this.state[0].length; col++) {
+        const movedColumn = this.moveLineDown(col);
 
-    const stateBeforeMove = this.state.map((row) => [...row]);
-
-    for (let col = 0; col < this.state[0].length; col++) {
-      const movedColumn = this.moveLineDown(col);
-
-      for (let row = 0; row < this.state.length; row++) {
-        this.state[row][col] = movedColumn[row];
-      }
-    }
-
-    let hasChange = false;
-
-    for (let row = 0; row < this.state.length; row++) {
-      for (let col = 0; col < this.state[row].length; col++) {
-        if (stateBeforeMove[row][col] !== this.state[row][col]) {
-          hasChange = true;
+        for (let row = 0; row < this.state.length; row++) {
+          this.state[row][col] = movedColumn[row];
         }
       }
-    }
-
-    if (hasChange) {
-      this.addRandomTile();
-      this.updateStatus();
-    }
+    });
   }
 
   /**
@@ -203,7 +159,7 @@ class Game {
         randomCol < this.state[randomRow].length;
         randomCol++
       ) {
-        if (this.state[randomRow][randomCol] === 0) {
+        if (this.state[randomRow][randomCol] === EMPTY_CELL) {
           emptyCells.push([randomRow, randomCol]);
         }
       }
@@ -218,10 +174,10 @@ class Game {
     const row = randomCell[0];
     const col = randomCell[1];
 
-    let newNumber = 2;
+    let newNumber = DEFAULT_TILE_VALUE;
 
-    if (Math.random() < 0.1) {
-      newNumber = 4;
+    if (Math.random() < FOUR_TILE_PROBABILITY) {
+      newNumber = FOUR_TILE_VALUE;
     }
 
     this.state[row][col] = newNumber;
@@ -231,7 +187,7 @@ class Game {
     const numbers = [];
 
     for (const number of row) {
-      if (number !== 0) {
+      if (number !== EMPTY_CELL) {
         numbers.push(number);
       }
     }
@@ -245,7 +201,7 @@ class Game {
     }
 
     while (numbers.length < row.length) {
-      numbers.push(0);
+      numbers.push(EMPTY_CELL);
     }
 
     return numbers;
@@ -255,7 +211,7 @@ class Game {
     const numbers = [];
 
     for (const number of row) {
-      if (number !== 0) {
+      if (number !== EMPTY_CELL) {
         numbers.push(number);
       }
     }
@@ -270,7 +226,7 @@ class Game {
     }
 
     while (numbers.length < row.length) {
-      numbers.unshift(0);
+      numbers.unshift(EMPTY_CELL);
     }
 
     return numbers;
@@ -280,7 +236,7 @@ class Game {
     const numbers = [];
 
     for (let row = 0; row < this.state.length; row++) {
-      if (this.state[row][col] !== 0) {
+      if (this.state[row][col] !== EMPTY_CELL) {
         numbers.push(this.state[row][col]);
       }
     }
@@ -294,7 +250,7 @@ class Game {
     }
 
     while (numbers.length < this.state.length) {
-      numbers.push(0);
+      numbers.push(EMPTY_CELL);
     }
 
     return numbers;
@@ -304,7 +260,7 @@ class Game {
     const numbers = [];
 
     for (let row = this.state.length - 1; row >= 0; row--) {
-      if (this.state[row][col] !== 0) {
+      if (this.state[row][col] !== EMPTY_CELL) {
         numbers.push(this.state[row][col]);
       }
     }
@@ -318,7 +274,7 @@ class Game {
     }
 
     while (numbers.length < this.state.length) {
-      numbers.push(0);
+      numbers.push(EMPTY_CELL);
     }
 
     return numbers.reverse();
@@ -327,7 +283,7 @@ class Game {
   updateStatus() {
     for (let row = 0; row < this.state.length; row++) {
       for (let col = 0; col < this.state[row].length; col++) {
-        if (this.state[row][col] === 2048) {
+        if (this.state[row][col] === WINNING_TILE_VALUE) {
           this.status = 'win';
 
           return;
@@ -338,43 +294,43 @@ class Game {
     this.updateLoseStatus();
   }
 
-  updateLoseStatus() {
-    let hasEmptyCell = false;
-
+  hasEmptyCells() {
     for (let row = 0; row < this.state.length; row++) {
       for (let col = 0; col < this.state[row].length; col++) {
-        if (this.state[row][col] === 0) {
-          hasEmptyCell = true;
-          break;
+        if (this.state[row][col] === EMPTY_CELL) {
+          return true;
         }
       }
     }
 
-    if (!hasEmptyCell) {
-      let canMove = false;
+    return false;
+  }
 
-      for (let row = 0; row < this.state.length; row++) {
-        for (let col = 0; col < this.state[row].length; col++) {
-          const currentValue = this.state[row][col];
+  hasAvailableMoves() {
+    for (let row = 0; row < this.state.length; row++) {
+      for (let col = 0; col < this.state[row].length; col++) {
+        const currentValue = this.state[row][col];
 
-          if (
-            (row > 0 && this.state[row - 1][col] === currentValue) ||
-            (row < this.state.length - 1 &&
-              this.state[row + 1][col] === currentValue) ||
-            (col > 0 && this.state[row][col - 1] === currentValue) ||
-            (col < this.state[row].length - 1 &&
-              this.state[row][col + 1] === currentValue)
-          ) {
-            canMove = true;
-            break;
-          }
+        if (
+          (row < this.state.length - 1 &&
+            this.state[row + 1][col] === currentValue) ||
+          (col < this.state[row].length - 1 &&
+            this.state[row][col + 1] === currentValue)
+        ) {
+          return true;
         }
       }
-
-      if (!canMove) {
-        this.status = 'lose';
-      }
     }
+
+    return false;
+  }
+
+  updateLoseStatus() {
+    if (this.hasEmptyCells() || this.hasAvailableMoves()) {
+      return;
+    }
+
+    this.status = 'lose';
   }
 }
 
