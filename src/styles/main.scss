@@ -8,6 +8,33 @@ body {
   font-family: sans-serif;
   font-size: 24px;
   font-weight: 900;
+  touch-action: none;
+}
+
+.wrapper {
+  position: relative;
+}
+
+@keyframes scale-tiles {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.tiles {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(117, 111, 111);
+  transition-duration: 0.2s;
+  animation-name: scale-tiles;
+  animation-duration: 0.3s;
 }
 
 .field-cell {
@@ -23,55 +50,66 @@ body {
 
   &--2 {
     background: #eee4da;
+    z-index: 0;
   }
 
   &--4 {
     background: #ede0c8;
+    z-index: 1;
   }
 
   &--8 {
     background: #f2b179;
     color: #f9f6f2;
+    z-index: 2;
   }
 
   &--16 {
     background: #f59563;
     color: #f9f6f2;
+    z-index: 3;
   }
 
   &--32 {
     background: #f67c5f;
     color: #f9f6f2;
+    z-index: 4;
   }
 
   &--64 {
     background: #f65e3b;
     color: #f9f6f2;
+    z-index: 5;
   }
 
   &--128 {
     background: #edcf72;
     color: #f9f6f2;
+    z-index: 6;
   }
 
   &--256 {
     background: #edcc61;
     color: #f9f6f2;
+    z-index: 7;
   }
 
   &--512 {
     background: #edc850;
     color: #f9f6f2;
+    z-index: 8;
   }
 
   &--1024 {
     background: #edc53f;
     color: #f9f6f2;
+    z-index: 9;
   }
 
   &--2048 {
     background: #edc22e;
     color: #f9f6f2;
+    z-index: 10;
   }
 }
 
