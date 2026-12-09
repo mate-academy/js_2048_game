@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -7,6 +7,11 @@
       content="width=device-width, initial-scale=1.0"
     />
     <title>2048</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="./images/reference.png"
+    />
     <link
       rel="stylesheet"
       href="./styles/main.scss"
@@ -18,10 +23,10 @@
         <h1>2048</h1>
         <div class="controls">
           <p class="info">
-            Pontuação:
+            Score:
             <span class="game-score">0</span>
           </p>
-          <button class="button start">Iniciar</button>
+          <button class="button start">Start</button>
         </div>
       </div>
 
@@ -58,14 +63,10 @@
       </table>
 
       <div class="message-container">
-        <p class="message message-lose hidden">
-          Você perdeu! Reinicie o jogo? (You lose! Restart the game?)
-        </p>
-        <p class="message message-win hidden">
-          Você venceu! Parabéns, conseguiu!
-        </p>
+        <p class="message message-lose hidden">You lose! Restart the game?</p>
+        <p class="message message-win hidden">Winner! Congrats! You did it!</p>
         <p class="message message-start">
-          Pressione "Iniciar" para começar. Boa sorte!
+          Press "Start" to begin game. Good luck!
         </p>
       </div>
     </div>

@@ -44,7 +44,7 @@ function desenhar() {
 }
 
 function transformarBotaoEmReinicio() {
-  botao.textContent = 'Reiniciar';
+  botao.textContent = 'Restart';
   botao.classList.remove('start');
   botao.classList.add('restart');
 }
@@ -69,7 +69,20 @@ document.addEventListener('keydown', (evento) => {
   }
 
   evento.preventDefault();
+
+  const estadoAntes = JSON.stringify(jogo.getState());
+  const pontuacaoAntes = jogo.getScore();
+
   mover();
+
+  const estadoDepois = JSON.stringify(jogo.getState());
+  const pontuacaoDepois = jogo.getScore();
+  const mudou = estadoAntes !== estadoDepois || pontuacaoAntes !== pontuacaoDepois;
+
+  if (!mudou) {
+    return;
+  }
+
   transformarBotaoEmReinicio();
   desenhar();
 });
