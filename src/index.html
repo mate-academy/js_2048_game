@@ -8,6 +8,11 @@
     />
     <title>2048</title>
     <link
+      rel="icon"
+      type="image/svg+xml"
+      href="./images/favicon.svg"
+    />
+    <link
       rel="stylesheet"
       href="./styles/main.scss"
     />
@@ -24,6 +29,9 @@
           <button class="button start">Start</button>
         </div>
       </div>
+      <p class="instructions">
+        Use arrow keys to move tiles. Merge equal numbers and reach 2048!
+      </p>
 
       <table class="game-field">
         <tbody>
@@ -65,6 +73,9 @@
         </p>
       </div>
     </div>
-    <script src="scripts/main.js"></script>
+    <script
+      type="module"
+      src="scripts/main.js"
+    ></script>
   </body>
 </html>
