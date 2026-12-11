@@ -1,73 +1,43 @@
-# 2048 game
+# 2048 Game
 
-Hey! Are you ready for a real hard check of your JavaScript skills, ninja?
-If you are still here, let's do it.
+[▶ Play the live demo](https://artmay777.github.io/js_2048_game/)
 
-In this task, you need to implement the 2048 game like in [this reference](https://play2048.co/)
-Don't play for too long! We need you to write the code!
+A browser-based implementation of the classic 2048 puzzle game. I built the game logic and interactive interface with vanilla JavaScript: move tiles with the arrow keys, merge matching values, earn points, and reach the 2048 tile.
 
-Okay, what do we have?
+## Features
 
-1. HTML and CSS are already written. You can use it, or implement your own design if you want.
-2. Base `Game` class structure is already written too. Extend it with your own methods. Obligatory methods (used in tests):
+- Keyboard controls with arrow keys
+- Tile movement and one-merge-per-move behavior
+- Random 2 or 4 tile generation after a valid move
+- Score calculation
+- Win and game-over states
+- Start and restart controls
 
-- constructor with `initialState` parameter (value is optional, defaults to the empty board)
-- `getState()`
-- `getScore()`
-- `getStatus()`
-- `moveLeft()`
-- `moveRight()`
-- `moveUp()`
-- `moveDown()`
-- `start()`
-- `restart()`
+## Tech stack
 
-3. Reference.
+- HTML5
+- SCSS / CSS
+- JavaScript (ES6+)
+- DOM manipulation
 
-That's it!
+## How to play
 
-Okay, okay. Also, we have some rules:
+1. Click **Start**.
+2. Use the arrow keys to move all tiles on the board.
+3. Combine equal values to create larger tiles.
+4. Reach 2048 to win. Use **Restart** to begin a new game.
 
-1. The game field is 4 x 4
-2. Each cell can be empty or contain one of the numbers: 2, 4, 8 ... 2^n
-3. The player can move cells with keyboard arrows
-4. All the numbers should be moved in the selected direction until all empty cells are filled in
-   - 2 equal cells should be merged into a doubled number
-   - The merged cell can’t be merged twice during one move
-5. The move is possible if at least one cell is changed after the move
-6. After move 2 or 4 appears in a random empty cell. 4 probability is 10%
-7. When 2048 value is displayed in any cell, win message should be shown.
-8. The `game over` message should be shown if there are no more available moves.
-9. Hide start message when game starts.
-10. Change the `Start` button to `Restart` after the first move.
-11. `Restart` button should reset the game to the initial state.
-12. Increase score with each move. The score should be increased by the sum of all merged cells.
-13. The game consists of 2 main parts:
+## Run locally
 
-- game logic written in `src/modules/Game.class.js` module that exports `Game` class
-- game UI written in `src/index.html` with `main.js` script that need to use `Game` class instance
+```bash
+git clone https://github.com/ArtMay777/js_2048_game.git
+cd js_2048_game
+npm install
+npm start
+```
 
-Hints:
+## Quality checks
 
-- You have class `field-cell--%cell_value%`, for styling cell in the game.
-- Use `hidden` class for hiding elements on page.
-- Use `start`, `restart` classes for the main button for different styles.
-- Use `field-cell--%cell_value%` class like additional class, don't replace the main class.
-- Use `keydown` event and `event.key` property to handle arrow buttons presses
-  ```js
-  document.addEventListener('keydown', (event) => console.log(event.key));
-  ```
-- Adding animation to the game is optional. It is a bit tricky, but you can try it if you want. Probably, you will need to extend the Game class with additional methods and create a separate board storage with Tile entities to operate their corresponding DOM elements' positions.
-
-You can change the HTML/CSS layout if you need it.
-
-![Preview](./src/images/reference.png)
-
-## Deploy and Pull Request
-
-1. Replace ArtMay777 with your Github username in the link
-   - [DEMO LINK](https://ArtMay777.github.io/js_2048_game/)
-2. Follow [this instructions](https://mate-academy.github.io/layout_task-guideline/)
-   - Run `npm run test` command to test your code;
-   - Run `npm run test:only -- -n` to run fast test ignoring linter;
-   - Run `npm run test:only -- -l` to run fast test with additional info in console ignoring linter.
+```bash
+npm test
+```
