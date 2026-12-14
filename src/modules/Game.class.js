@@ -21,9 +21,6 @@ class Game {
    * initial state.
    */
   constructor(initialState) {
-    // eslint-disable-next-line no-console
-    console.log(initialState);
-
     this.score = 0;
     this.status = 'idle';
 
@@ -40,6 +37,10 @@ class Game {
   }
 
   moveLeft() {
+    if (this.status !== 'playing') {
+      return;
+    }
+
     let moved = false;
 
     for (let row = 0; row < 4; row++) {
@@ -88,51 +89,50 @@ class Game {
     this.checkLose();
   }
   moveRight() {
-    let moved = false;
+    if (this.status !== 'playing') {
+      return;
+    }
 
     for (let row = 0; row < 4; row++) {
-      const oldRow = [...this.board[row]];
+      this.board[row].reverse();
 
-      const currentRow = this.board[row];
-      const filtered = currentRow.filter((x) => x !== 0);
+      // const oldRow = [...this.board[row]];
 
-      const merged = [];
+      // const currentRow = this.board[row];
+      // const filtered = currentRow.filter((x) => x !== 0);
 
-      for (let i = 0; i < filtered.length; i++) {
-        if (i < filtered.length - 1 && filtered[i] === filtered[i + 1]) {
-          merged.push(filtered[i] * 2);
-          this.score += filtered[i] * 2;
-          i++;
-        } else {
-          merged.push(filtered[i]);
-        }
-      }
+      // const merged = [];
 
-      while (merged.length < 4) {
-        merged.unshift(0);
-      }
+      // for (let i = 0; i < filtered.length; i++) {
+      //   if (i < filtered.length - 1 && filtered[i] === filtered[i + 1]) {
+      //     merged.push(filtered[i] * 2);
+      //     this.score += filtered[i] * 2;
+      //     i++;
+      //   } else {
+      //     merged.push(filtered[i]);
+      //   }
+      // }
 
-      this.board[row] = merged;
+      // while (merged.length < 4) {
+      //   merged.unshift(0);
+      // }
 
-      for (let i = 0; i < 4; i++) {
-        if (this.board[row][i] !== oldRow[i]) {
-          moved = true;
-          break;
-        }
-      }
+      // this.board[row] = merged;
+
+      // for (let i = 0; i < 4; i++) {
+      //   if (this.board[row][i] !== oldRow[i]) {
+      //     moved = true;
+      //     break;
+      //   }
+      // }
     }
 
-    if (moved) {
-      this.addRandomTile();
+    this.moveLeft();
 
-      const startButton = document.querySelector('button');
-
-      startButton.className = 'button';
-
-      startButton.classList.add('restart');
-
-      startButton.textContent = 'Restart';
+    for (let row = 0; row < 4; row++) {
+      this.board[row].reverse();
     }
+
     this.updateView();
     this.checkWin();
     this.checkLose();
@@ -140,6 +140,10 @@ class Game {
   }
 
   moveUp() {
+    if (this.status !== 'playing') {
+      return;
+    }
+
     let moved = false;
 
     for (let col = 0; col < 4; col++) {
@@ -204,6 +208,10 @@ class Game {
   }
 
   moveDown() {
+    if (this.status !== 'playing') {
+      return;
+    }
+
     let moved = false;
 
     for (let col = 0; col < 4; col++) {
@@ -271,9 +279,7 @@ class Game {
    * @returns {number}
    */
   getScore() {
-    const score = document.querySelector('.game-score');
-
-    score.textContent = this.score;
+    return this.score;
   }
 
   /**
