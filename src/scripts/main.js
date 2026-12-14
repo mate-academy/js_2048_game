@@ -50,6 +50,7 @@ document.addEventListener('keydown', function (e) {
       game.moveDown();
       break;
   }
+
   if (JSON.stringify(game.getState()) !== beforeMove) {
     hasMoved = true;
   }

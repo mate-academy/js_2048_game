@@ -65,9 +65,8 @@ class Game {
 
   moveDown() {
     this.applyMove((board) => {
-      const transposedBoard = transpose(board).map((column) =>
-        column.reverse(),
-      );
+      const transposedBoard = transpose(board).map((col) => col.reverse());
+
       const { board: movedBoard, scoreGained } = slideLeft(transposedBoard);
       const restoredBoard = transpose(
         movedBoard.map((column) => [...column].reverse()),
@@ -261,9 +260,9 @@ function transpose(board) {
 }
 
 function boardsAreEqual(board1, board2) {
-  return board1.every((row, i) =>
-    row.every((cell, j) => cell === board2[i][j]),
-  );
+  const rowsMatch = (row, i) => row.every((cell, j) => cell === board2[i][j]);
+
+  return board1.every(rowsMatch);
 }
 
 module.exports = Game;
