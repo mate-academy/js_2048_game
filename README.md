@@ -19,7 +19,6 @@ Okay, what do we have?
   - `moveDown()`
   - `start()`
   - `restart()`
-
 3) Reference.
 
 That's it!
