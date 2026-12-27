@@ -187,13 +187,16 @@ class Game {
     this.#updateStatus();
   }
 
-  #addRandomTile() {
+#addRandomTile() {
     const emptyCells = [];
 
-    for (let r = 0; r < 4; r += 1) {
-      for (let c = 0; c < 4; c += 1) {
-        if (this.state[r][c] === 0) {
-          emptyCells.push({ r, c });
+    for (let row = 0; row < 4; row += 1) {
+      for (let col = 0; col < 4; col += 1) {
+        if (this.state[row][col] === 0) {
+          emptyCells.push({
+            row,
+            col,
+          });
         }
       }
     }
@@ -202,15 +205,16 @@ class Game {
       return;
     }
 
-    const { r, c } = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+    const randomIndex = Math.floor(Math.random() * emptyCells.length);
+    const { row, col } = emptyCells[randomIndex];
 
-    this.state[r][c] = Math.random() < 0.1 ? 4 : 2;
+    this.state[row][col] = Math.random() < 0.1 ? 4 : 2;
   }
 
   #updateStatus() {
-    for (let r = 0; r < 4; r += 1) {
-      for (let c = 0; c < 4; c += 1) {
-        if (this.state[r][c] === 2048) {
+    for (let row = 0; row < 4; row += 1) {
+      for (let col = 0; col < 4; col += 1) {
+        if (this.state[row][col] === 2048) {
           this.status = Game.STATUS.WIN;
 
           return;
@@ -224,19 +228,19 @@ class Game {
   }
 
   #hasAvailableMoves() {
-    for (let r = 0; r < 4; r += 1) {
-      for (let c = 0; c < 4; c += 1) {
-        const current = this.state[r][c];
+    for (let row = 0; row < 4; row += 1) {
+      for (let col = 0; col < 4; col += 1) {
+        const current = this.state[row][col];
 
         if (current === 0) {
           return true;
         }
 
-        if (c < 3 && current === this.state[r][c + 1]) {
+        if (col < 3 && current === this.state[row][col + 1]) {
           return true;
         }
 
-        if (r < 3 && current === this.state[r + 1][c]) {
+        if (row < 3 && current === this.state[row + 1][col]) {
           return true;
         }
       }
