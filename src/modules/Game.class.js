@@ -96,6 +96,7 @@ class Game {
     this.status = Game.STATUS.PLAYING;
     this.#addRandomTile();
     this.#addRandomTile();
+    this.#updateStatus();
   }
 
   /**
@@ -206,9 +207,9 @@ class Game {
     }
 
     const randomIndex = Math.floor(Math.random() * emptyCells.length);
-    const { row, col } = emptyCells[randomIndex];
+    const selectedCell = emptyCells[randomIndex];
 
-    this.state[row][col] = Math.random() < 0.1 ? 4 : 2;
+    this.state[selectedCell.row][selectedCell.col] = Math.random() < 0.1 ? 4 : 2;
   }
 
   #updateStatus() {
